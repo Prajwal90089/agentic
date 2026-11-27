@@ -85,6 +85,17 @@ select:focus { border-color: var(--accent); }
 .method-note { margin: 0; color: #a9aebb; font-size: 12px; }
 .sparkle { margin-right: 5px; color: var(--accent); }
 
+.location-search { margin-top: 20px; padding: 21px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: center; }
+.location-search h2 { margin-bottom: 7px; font-size: 21px; }
+.location-copy { max-width: 430px; margin: 0; color: #a9aebb; font-size: 11px; line-height: 1.6; }
+.location-form { display: grid; gap: 8px; }
+.location-form label { color: #b9bdc7; font-size: 11px; }
+.location-input-row { display: flex; gap: 9px; }
+.location-input-row input { width: 100%; min-width: 0; min-height: 40px; padding: 0 12px; border: 1px solid #363b48; border-radius: 8px; outline: none; background: #202531; color: #f7f6f2; font: inherit; font-size: 12px; }
+.location-input-row input:focus { border-color: var(--accent); }
+.location-input-row input::placeholder { color: #818795; }
+.location-input-row .button { flex-shrink: 0; }
+
 .recommendations { padding: 51px 0 54px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; }
 .section-heading .eyebrow { margin-bottom: 6px; }
@@ -141,6 +152,7 @@ h2 { margin-bottom: 0; font-size: 26px; }
 @media (max-width: 700px) {
   .intro { padding-top: 55px; }
   .controls { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .location-search { grid-template-columns: 1fr; gap: 17px; }
   .movie-grid { grid-template-columns: repeat(2, 1fr); }
   .rating-section { grid-template-columns: 1fr; gap: 19px; }
 }

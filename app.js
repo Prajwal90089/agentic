@@ -1,4 +1,5 @@
 import { initialRatings, movies } from "./movies.js";
+import { bookMyShowSearchUrl } from "./location-search.js";
 import { recommendMovies } from "./recommender.js";
 
 const storageKey = "movie-match-ratings-v1";
@@ -104,4 +105,11 @@ document.querySelector("#reset-button").addEventListener("click", () => {
   renderUsers();
   renderMovies();
   renderRecommendations();
+});
+
+document.querySelector("#location-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const location = document.querySelector("#location-input").value.trim();
+  if (!location) return;
+  window.open(bookMyShowSearchUrl(location), "_blank", "noopener,noreferrer");
 });

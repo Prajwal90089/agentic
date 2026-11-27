@@ -17,6 +17,12 @@ user/movie rating dataset. Choose a user to see recommendations, or submit a
 rating to update that user's profile. Ratings are saved in the browser's
 localStorage; **Reset demo data** restores the original sample.
 
+Enter a city or PIN code in **Find movies near you** to open a web search
+limited to BookMyShow pages. This is an outbound search only: the app does not
+read live listings or ratings, and it does not use Gemini. Recommendations
+shown in the app remain sample-data recommendations, not location-specific
+BookMyShow picks.
+
 ## How recommendations work
 
 1. Compare the selected user's ratings with each other user using cosine
@@ -26,11 +32,11 @@ localStorage; **Reset demo data** restores the original sample.
 3. Rank by predicted rating and show the top five. When no comparable ratings
    are available, fall back to the highest-rated unseen movies in the sample.
 
-The recommendation engine is a deterministic function in `recommender.js`;
-the interface calls it as a local tool. This intentionally basic version does
-not use an LLM, n8n, live movie data, or a remote database. Its small synthetic
-dataset, sparse overlaps, popularity bias, and lack of a natural-language chat
-interface are limitations, not measured results.
+The recommendation engine is a deterministic function in `recommender.js`.
+This intentionally basic version does not use an LLM, n8n, live movie data,
+or a remote database. Its small synthetic dataset, sparse overlaps, popularity
+bias, and lack of a natural-language chat interface are limitations, not
+measured results.
 
 ## Tests
 

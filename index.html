@@ -32,11 +32,26 @@
         <p class="method-note"><span class="sparkle" aria-hidden="true">✦</span> Similar viewers · Collaborative filtering</p>
       </section>
 
+      <section class="location-search panel" aria-labelledby="location-title">
+        <div>
+          <p class="eyebrow">LOCAL SHOWTIMES</p>
+          <h2 id="location-title">Find movies near you</h2>
+          <p class="location-copy">Search BookMyShow listings by city or PIN code. Results open in a separate web search; this demo does not fetch live listings or ratings.</p>
+        </div>
+        <form id="location-form" class="location-form">
+          <label for="location-input">City or PIN code</label>
+          <div class="location-input-row">
+            <input id="location-input" name="location" type="text" placeholder="e.g. Bengaluru or 560001" autocomplete="postal-code" required>
+            <button type="submit" class="button button-primary">Search BookMyShow <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+      </section>
+
       <section class="recommendations" aria-labelledby="recommendations-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">PICKED FOR YOU</p>
-            <h2 id="recommendations-title">Tonight’s shortlist</h2>
+            <p class="eyebrow">SAMPLE DATA · NOT LOCATION-SPECIFIC</p>
+            <h2 id="recommendations-title">Demo recommendations</h2>
           </div>
           <span id="result-count" class="result-count"></span>
         </div>
@@ -70,7 +85,7 @@
       </section>
 
       <footer class="page-footer">
-        <span>Built with a tiny sample dataset. No account or movie data leaves this browser.</span>
+        <span>Sample ratings only. No Gemini integration or live BookMyShow data is connected.</span>
         <button id="reset-button" class="text-button" type="button">Reset demo data</button>
       </footer>
     </main>
