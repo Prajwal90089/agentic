@@ -95,6 +95,22 @@ select:focus { border-color: var(--accent); }
 .location-input-row input:focus { border-color: var(--accent); }
 .location-input-row input::placeholder { color: #818795; }
 .location-input-row .button { flex-shrink: 0; }
+.location-input-row .button:disabled { cursor: wait; opacity: 0.6; }
+.search-status { margin: 0 0 15px; color: #a9aebb; font-size: 12px; line-height: 1.6; }
+.live-rating-source { margin: 6px 0 0; color: #b9bdc7; font-size: 11px; }
+.movie-sources { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.movie-sources a { color: var(--accent); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.movie-sources a:hover { color: #e5ffc0; }
+.offline-demo { margin: 20px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: rgb(25 29 39 / 65%); }
+.offline-demo summary { cursor: pointer; color: #e1e3e8; font-size: 13px; font-weight: 600; }
+.offline-note { margin: 13px 0 18px; color: #a9aebb; font-size: 11px; }
+.offline-heading { display: flex; align-items: center; justify-content: space-between; margin: 24px 0 14px; }
+.offline-heading h2 { font-size: 18px; }
+.offline-demo .recommendations { padding: 0; }
+.offline-demo .rating-section { margin-top: 20px; }
+.offline-demo .controls { min-height: 60px; }
+.offline-demo .movie-card { min-height: 190px; }
+.offline-demo .movie-grid { grid-template-columns: repeat(3, 1fr); }
 
 .recommendations { padding: 51px 0 54px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; }
@@ -154,6 +170,7 @@ h2 { margin-bottom: 0; font-size: 26px; }
   .controls { align-items: flex-start; flex-direction: column; gap: 12px; }
   .location-search { grid-template-columns: 1fr; gap: 17px; }
   .movie-grid { grid-template-columns: repeat(2, 1fr); }
+  .offline-demo .movie-grid { grid-template-columns: repeat(2, 1fr); }
   .rating-section { grid-template-columns: 1fr; gap: 19px; }
 }
 
@@ -161,7 +178,9 @@ h2 { margin-bottom: 0; font-size: 26px; }
   main { width: 90vw; }
   .topbar { height: 65px; padding: 0 5vw; }
   .movie-grid { grid-template-columns: 1fr; }
+  .offline-demo .movie-grid { grid-template-columns: 1fr; }
   .movie-card { min-height: 185px; }
+  .location-input-row { align-items: stretch; flex-direction: column; }
   .rating-form { grid-template-columns: 1fr; }
   .page-footer { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
 }

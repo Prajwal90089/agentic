@@ -1,42 +1,40 @@
 # Movie Match
 
-A small, no-dependency browser demo of the movie recommendation project in
-`Project_Statements_IITG_JNNCE__1_.pdf` (Project 1: Movie Recommendation Agent
-Using Collaborative Filtering).
+Movie Match searches for movies showing near a city or PIN code, then ranks
+results with ratings and source links. Gemini uses Google Search grounding;
+the app does not directly scrape BookMyShow.
 
-## Run it
+## Run locally
 
-Open `index.html` in a browser, or serve this folder locally:
+Requirements: Node.js 20.6 or newer.
 
-```sh
-python3 -m http.server 8000
-```
+1. Copy `.env.example` to `.env`.
+2. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey)
+   and put it in `.env` as `GEMINI_API_KEY=...`.
+3. Start the app:
 
-Then visit <http://localhost:8000>. The app starts with a small synthetic
-user/movie rating dataset. Choose a user to see recommendations, or submit a
-rating to update that user's profile. Ratings are saved in the browser's
-localStorage; **Reset demo data** restores the original sample.
+   ```sh
+   npm start
+   ```
 
-Enter a city or PIN code in **Find movies near you** to open a web search
-limited to BookMyShow pages. This is an outbound search only: the app does not
-read live listings or ratings, and it does not use Gemini. Recommendations
-shown in the app remain sample-data recommendations, not location-specific
-BookMyShow picks.
+4. Open <http://127.0.0.1:8000>, enter a city or PIN code, and choose
+   **Find ranked movies**.
 
-## How recommendations work
+The API key is read by the local Node server and is never sent to the browser
+or committed to Git. Keep `.env` private. Google Search grounding may be
+subject to Gemini API quotas and charges.
 
-1. Compare the selected user's ratings with each other user using cosine
-   similarity over movies both users rated.
-2. For each movie the selected user has not rated, compute a
-   similarity-weighted average of ratings from other users.
-3. Rank by predicted rating and show the top five. When no comparable ratings
-   are available, fall back to the highest-rated unseen movies in the sample.
+## Search and ranking
 
-The recommendation engine is a deterministic function in `recommender.js`.
-This intentionally basic version does not use an LLM, n8n, live movie data,
-or a remote database. Its small synthetic dataset, sparse overlaps, popularity
-bias, and lack of a natural-language chat interface are limitations, not
-measured results.
+Gemini searches public pages and is instructed to include a movie only when
+it can cite a BookMyShow listing and a rating source. BookMyShow ratings are
+preferred; otherwise, another public rating is shown only with a citation.
+Ratings are normalized to a score out of 10 and sorted highest first. Results
+without cited listing/rating sources are excluded. Search results can be
+incomplete or stale, so verify the linked pages before making plans.
+
+The **offline collaborative-filtering demo** is still available below the
+live search. It uses synthetic sample ratings and is not location-specific.
 
 ## Tests
 

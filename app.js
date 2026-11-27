@@ -1,14 +1,17 @@
 import { initialRatings, movies } from "./movies.js";
-import { bookMyShowSearchUrl } from "./location-search.js";
 import { recommendMovies } from "./recommender.js";
 
 const storageKey = "movie-match-ratings-v1";
-const recommendationList = document.querySelector("#recommendation-list");
+const offlineRecommendationList = document.querySelector("#offline-recommendation-list");
 const userSelect = document.querySelector("#user-select");
 const movieSelect = document.querySelector("#movie-select");
 const ratingSelect = document.querySelector("#rating-select");
 const ratingStatus = document.querySelector("#rating-status");
-const resultCount = document.querySelector("#result-count");
+const offlineResultCount = document.querySelector("#offline-result-count");
+const liveRecommendationList = document.querySelector("#recommendation-list");
+const liveResultCount = document.querySelector("#result-count");
+const searchStatus = document.querySelector("#search-status");
+const searchButton = document.querySelector("#search-button");
 
 let ratings = loadRatings();
 
@@ -51,13 +54,13 @@ function renderRecommendations() {
     movies,
   });
 
-  resultCount.textContent = `${recommendations.length} recommendations`;
+  offlineResultCount.textContent = `${recommendations.length} recommendations`;
   if (!recommendations.length) {
-    recommendationList.innerHTML = '<div class="empty-state">You’ve rated every movie in this sample. Try switching viewers or reset the demo data.</div>';
+    offlineRecommendationList.innerHTML = '<div class="empty-state">You’ve rated every movie in this sample. Try switching viewers or reset the demo data.</div>';
     return;
   }
 
-  recommendationList.innerHTML = recommendations.map((movie) => `
+  offlineRecommendationList.innerHTML = recommendations.map((movie) => `
     <article class="movie-card" style="--glow: ${movie.glow}">
       <div class="movie-top">
         <div class="movie-meta">
@@ -107,9 +110,87 @@ document.querySelector("#reset-button").addEventListener("click", () => {
   renderRecommendations();
 });
 
-document.querySelector("#location-form").addEventListener("submit", (event) => {
+function addText(parent, tagName, className, text) {
+  const element = document.createElement(tagName);
+  if (className) element.className = className;
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function addSourceLink(parent, url, label) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = label;
+  parent.append(link);
+}
+
+function renderLiveRecommendations(result) {
+  liveRecommendationList.replaceChildren();
+  liveResultCount.textContent = `${result.movies.length} movies`;
+  searchStatus.textContent = result.summary;
+
+  if (!result.movies.length) {
+    addText(liveRecommendationList, "div", "empty-state", result.summary || "No verifiable rated movies were found for this location.");
+    return;
+  }
+
+  result.movies.forEach((movie, index) => {
+    const card = document.createElement("article");
+    card.className = "movie-card live-movie-card";
+    const top = document.createElement("div");
+    top.className = "movie-top";
+    const meta = document.createElement("div");
+    meta.className = "movie-meta";
+    addText(meta, "span", "genre", `#${index + 1} · ${movie.year || "Movie"}`);
+    addText(meta, "span", "score", `${movie.ratingDisplay} · ${movie.ratingScore.toFixed(1)}/10`);
+    top.append(meta);
+    addText(top, "h3", "movie-title", movie.title);
+    addText(top, "p", "live-rating-source", `Rating: ${movie.ratingSource}`);
+    card.append(top);
+
+    const bottom = document.createElement("div");
+    bottom.className = "movie-bottom";
+    addText(bottom, "p", "reason", movie.reason);
+    const links = document.createElement("div");
+    links.className = "movie-sources";
+    addSourceLink(links, movie.bookmyshowUrl, "BookMyShow listing");
+    addSourceLink(links, movie.ratingSourceUrl, "Rating source");
+    bottom.append(links);
+    card.append(bottom);
+    liveRecommendationList.append(card);
+  });
+}
+
+document.querySelector("#location-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const location = document.querySelector("#location-input").value.trim();
   if (!location) return;
-  window.open(bookMyShowSearchUrl(location), "_blank", "noopener,noreferrer");
+
+  searchButton.disabled = true;
+  liveResultCount.textContent = "";
+  liveRecommendationList.replaceChildren();
+  addText(liveRecommendationList, "div", "empty-state", "Searching public web sources for this location…");
+  searchStatus.textContent = `Gemini is searching for rated BookMyShow movies in ${location}.`;
+
+  try {
+    const response = await fetch("/api/recommendations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ location }),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || `Search failed (${response.status}).`);
+    }
+    renderLiveRecommendations(result);
+  } catch (error) {
+    liveRecommendationList.replaceChildren();
+    addText(liveRecommendationList, "div", "empty-state", error.message);
+    searchStatus.textContent = "Could not complete the search.";
+  } finally {
+    searchButton.disabled = false;
+  }
 });

@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { cosineSimilarity, recommendMovies } from "./recommender.js";
 import { initialRatings, movies } from "./movies.js";
-import { bookMyShowSearchUrl } from "./location-search.js";
 
 test("cosine similarity uses only shared movie ratings", () => {
   assert.equal(cosineSimilarity(
@@ -34,11 +33,4 @@ test("a new user gets popular unseen movies as a cold-start fallback", () => {
 test("a user with no unseen movies gets an empty list", () => {
   const userRatings = movies.map(({ id }) => ({ userId: 7, movieId: id, rating: 4 }));
   assert.deepEqual(recommendMovies({ userId: 7, ratings: userRatings, movies }), []);
-});
-
-test("BookMyShow search link includes the entered city or PIN code safely", () => {
-  const url = new URL(bookMyShowSearchUrl("Bengaluru 560001"));
-  assert.equal(url.origin, "https://www.google.com");
-  assert.match(url.searchParams.get("q"), /site:in\.bookmyshow\.com/);
-  assert.match(url.searchParams.get("q"), /Bengaluru 560001/);
 });

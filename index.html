@@ -14,35 +14,27 @@
         <span class="brand-mark" aria-hidden="true">M</span>
         <span>movie<span class="brand-light">match</span></span>
       </a>
-      <span class="demo-label"><span class="status-dot"></span> LOCAL DEMO</span>
+      <span class="demo-label"><span class="status-dot"></span> GEMINI WEB SEARCH</span>
     </header>
 
     <main>
       <section class="intro">
-        <p class="eyebrow">YOUR NEXT FAVORITE FILM</p>
-        <h1>Good taste finds<br><span>good movies.</span></h1>
-        <p class="intro-copy">Recommendations shaped by viewers who rate movies like you do.</p>
-      </section>
-
-      <section class="controls panel" aria-label="Recommendation controls">
-        <div class="user-control">
-          <label for="user-select">I’m watching as</label>
-          <select id="user-select"></select>
-        </div>
-        <p class="method-note"><span class="sparkle" aria-hidden="true">✦</span> Similar viewers · Collaborative filtering</p>
+        <p class="eyebrow">BOOKMYSHOW MOVIES NEAR YOU</p>
+        <h1>Your next movie,<br><span>ranked for you.</span></h1>
+        <p class="intro-copy">Gemini searches public web pages for movies showing near you, ranks verified ratings, and links the sources. It uses Google Search grounding, not direct BookMyShow scraping.</p>
       </section>
 
       <section class="location-search panel" aria-labelledby="location-title">
         <div>
           <p class="eyebrow">LOCAL SHOWTIMES</p>
           <h2 id="location-title">Find movies near you</h2>
-          <p class="location-copy">Search BookMyShow listings by city or PIN code. Results open in a separate web search; this demo does not fetch live listings or ratings.</p>
+          <p class="location-copy">Search by city or PIN code. Gemini will return ranked movies only when it can cite a BookMyShow listing and a rating source.</p>
         </div>
         <form id="location-form" class="location-form">
           <label for="location-input">City or PIN code</label>
           <div class="location-input-row">
             <input id="location-input" name="location" type="text" placeholder="e.g. Bengaluru or 560001" autocomplete="postal-code" required>
-            <button type="submit" class="button button-primary">Search BookMyShow <span aria-hidden="true">↗</span></button>
+            <button id="search-button" type="submit" class="button button-primary">Find ranked movies <span aria-hidden="true">→</span></button>
           </div>
         </form>
       </section>
@@ -50,42 +42,61 @@
       <section class="recommendations" aria-labelledby="recommendations-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">SAMPLE DATA · NOT LOCATION-SPECIFIC</p>
-            <h2 id="recommendations-title">Demo recommendations</h2>
+            <p class="eyebrow">LIVE, CITED SEARCH</p>
+            <h2 id="recommendations-title">Top-rated near you</h2>
           </div>
           <span id="result-count" class="result-count"></span>
         </div>
-        <div id="recommendation-list" class="movie-grid" aria-live="polite"></div>
+        <p id="search-status" class="search-status" role="status">Enter a location to search for current listings.</p>
+        <div id="recommendation-list" class="movie-grid" aria-live="polite">
+          <div class="empty-state">Ranked results will appear here after a search.</div>
+        </div>
       </section>
 
-      <section class="rating-section panel" aria-labelledby="rating-title">
-        <div class="rating-copy">
-          <p class="eyebrow">MAKE IT MORE YOU</p>
-          <h2 id="rating-title">Rate a movie</h2>
-          <p>Your ratings help the recommender find viewers with similar taste.</p>
+      <details class="offline-demo">
+        <summary>Open the offline collaborative-filtering demo</summary>
+        <p class="offline-note">This separate demo uses synthetic ratings only. It is not connected to BookMyShow or Gemini.</p>
+        <section class="controls panel" aria-label="Sample recommendation controls">
+          <div class="user-control">
+            <label for="user-select">I’m watching as</label>
+            <select id="user-select"></select>
+          </div>
+          <p class="method-note"><span class="sparkle" aria-hidden="true">✦</span> Similar viewers · Collaborative filtering</p>
+        </section>
+        <div class="offline-heading">
+          <h2>Sample recommendations</h2>
+          <span id="offline-result-count" class="result-count"></span>
         </div>
-        <form id="rating-form" class="rating-form">
-          <label>
-            <span>Movie</span>
-            <select id="movie-select" required></select>
-          </label>
-          <label>
-            <span>Your rating</span>
-            <select id="rating-select" required>
-              <option value="5">★★★★★ — Loved it</option>
-              <option value="4">★★★★ — Liked it</option>
-              <option value="3">★★★ — It was okay</option>
-              <option value="2">★★ — Not for me</option>
-              <option value="1">★ — Disliked it</option>
-            </select>
-          </label>
-          <button type="submit" class="button button-primary">Save rating <span aria-hidden="true">→</span></button>
-          <p id="rating-status" class="form-status" role="status"></p>
-        </form>
-      </section>
+        <div id="offline-recommendation-list" class="movie-grid" aria-live="polite"></div>
+        <section class="rating-section panel" aria-labelledby="rating-title">
+          <div class="rating-copy">
+            <p class="eyebrow">OFFLINE SAMPLE</p>
+            <h2 id="rating-title">Rate a movie</h2>
+            <p>Your ratings update this local demo only.</p>
+          </div>
+          <form id="rating-form" class="rating-form">
+            <label>
+              <span>Movie</span>
+              <select id="movie-select" required></select>
+            </label>
+            <label>
+              <span>Your rating</span>
+              <select id="rating-select" required>
+                <option value="5">★★★★★ — Loved it</option>
+                <option value="4">★★★★ — Liked it</option>
+                <option value="3">★★★ — It was okay</option>
+                <option value="2">★★ — Not for me</option>
+                <option value="1">★ — Disliked it</option>
+              </select>
+            </label>
+            <button type="submit" class="button button-primary">Save rating <span aria-hidden="true">→</span></button>
+            <p id="rating-status" class="form-status" role="status"></p>
+          </form>
+        </section>
+      </details>
 
       <footer class="page-footer">
-        <span>Sample ratings only. No Gemini integration or live BookMyShow data is connected.</span>
+        <span>Gemini Search uses your location query. API key stays on this computer.</span>
         <button id="reset-button" class="text-button" type="button">Reset demo data</button>
       </footer>
     </main>
