@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Movie Match — recommendations that make sense</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Movie Match home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>movie<span class="brand-light">match</span></span>
+      </a>
+      <span class="demo-label"><span class="status-dot"></span> LOCAL DEMO</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">YOUR NEXT FAVORITE FILM</p>
+        <h1>Good taste finds<br><span>good movies.</span></h1>
+        <p class="intro-copy">Recommendations shaped by viewers who rate movies like you do.</p>
+      </section>
+
+      <section class="controls panel" aria-label="Recommendation controls">
+        <div class="user-control">
+          <label for="user-select">I’m watching as</label>
+          <select id="user-select"></select>
+        </div>
+        <p class="method-note"><span class="sparkle" aria-hidden="true">✦</span> Similar viewers · Collaborative filtering</p>
+      </section>
+
+      <section class="recommendations" aria-labelledby="recommendations-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PICKED FOR YOU</p>
+            <h2 id="recommendations-title">Tonight’s shortlist</h2>
+          </div>
+          <span id="result-count" class="result-count"></span>
+        </div>
+        <div id="recommendation-list" class="movie-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="rating-section panel" aria-labelledby="rating-title">
+        <div class="rating-copy">
+          <p class="eyebrow">MAKE IT MORE YOU</p>
+          <h2 id="rating-title">Rate a movie</h2>
+          <p>Your ratings help the recommender find viewers with similar taste.</p>
+        </div>
+        <form id="rating-form" class="rating-form">
+          <label>
+            <span>Movie</span>
+            <select id="movie-select" required></select>
+          </label>
+          <label>
+            <span>Your rating</span>
+            <select id="rating-select" required>
+              <option value="5">★★★★★ — Loved it</option>
+              <option value="4">★★★★ — Liked it</option>
+              <option value="3">★★★ — It was okay</option>
+              <option value="2">★★ — Not for me</option>
+              <option value="1">★ — Disliked it</option>
+            </select>
+          </label>
+          <button type="submit" class="button button-primary">Save rating <span aria-hidden="true">→</span></button>
+          <p id="rating-status" class="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        <span>Built with a tiny sample dataset. No account or movie data leaves this browser.</span>
+        <button id="reset-button" class="text-button" type="button">Reset demo data</button>
+      </footer>
+    </main>
+  </body>
+</html>
